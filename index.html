@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reminder Calendar</title>
+    <!-- Installable as an app: its name, icon, and colors. -->
+    <link rel="manifest" href="/reminder-calendar/manifest.webmanifest" />
+    <link rel="icon" href="/reminder-calendar/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/reminder-calendar/apple-touch-icon.png" />
+    <meta name="theme-color" content="#3b5bdb" />
+    <script>
+      // Sets the light or dark theme before the page is drawn, so a saved Dark choice doesn't flash white.
+      // The same rule lives in src/theme.ts, which takes over once the app loads.
+      try {
+        var savedTheme = localStorage.getItem("reminder-calendar.theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var dark = savedTheme === "dark" || (savedTheme !== "light" && prefersDark);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    />
+    <script type="module" crossorigin src="/reminder-calendar/assets/index-BNCMqxh5.js"></script>
+    <link rel="stylesheet" crossorigin href="/reminder-calendar/assets/index-5ijt6Nww.css">
+  </head>
+  <body>
+    <main id="app"></main>
+  </body>
+</html>
